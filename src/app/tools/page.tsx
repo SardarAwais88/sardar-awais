@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PayoneerPaymentBox from '@/components/tools/PayoneerPaymentBox';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -395,9 +396,9 @@ export default function ToolsPage() {
                   >
                     💬 Buy Pro Pass on WhatsApp — $29
                   </a>
-                  <Link href="/contact" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
-                    Order via Contact Form
-                  </Link>
+                  <a href="#payoneer-checkout" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
+                    💳 Pay via Payoneer ($29)
+                  </a>
                 </div>
               </div>
 
@@ -442,9 +443,9 @@ export default function ToolsPage() {
                   >
                     🛒 Buy Full Source Code — $149
                   </a>
-                  <Link href="/contact" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
-                    Request Live Demo
-                  </Link>
+                  <a href="#payoneer-checkout" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
+                    💳 Pay via Payoneer ($149)
+                  </a>
                 </div>
               </div>
 
@@ -473,7 +474,7 @@ export default function ToolsPage() {
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
                   <li>✓ Custom AI features + database &amp; auth</li>
-                  <li>✓ Stripe / LemonSqueezy payment integration</li>
+                  <li>✓ Stripe / Payoneer payment integration</li>
                   <li>✓ SEO-ready Next.js architecture</li>
                   <li>✓ Delivered in 7–14 days with support</li>
                 </ul>
@@ -487,12 +488,56 @@ export default function ToolsPage() {
                   >
                     💬 Discuss Custom Build
                   </a>
-                  <Link href="/contact" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
-                    Get Free Quote
-                  </Link>
+                  <a href="#payoneer-checkout" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
+                    💳 Pay via Payoneer
+                  </a>
                 </div>
               </div>
             </div>
+
+            {/* Exclusive Enterprise / Full IP Buyout ($10,000 One-Time) */}
+            <div
+              style={{
+                marginTop: '1.5rem',
+                background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(123, 97, 255, 0.08))',
+                border: '1px solid rgba(255, 215, 0, 0.4)',
+                borderRadius: 'var(--radius-xl)',
+                padding: '1.75rem 2rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1.25rem',
+              }}
+            >
+              <div style={{ maxWidth: '640px' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#ffd700', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  💎 Exclusive Enterprise Acquisition — One-Time Sale
+                </span>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, margin: '0.35rem 0', color: 'var(--text-primary)' }}>
+                  Full Enterprise AI Suite &amp; Exclusive IP Buyout — <span style={{ color: '#ffd700' }}>$10,000</span>
+                </h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+                  Acquire complete commercial &amp; resale rights to all 7 AI tools + custom enterprise rebranding, dedicated AWS/Vercel infrastructure setup, Stripe/Payoneer billing integration, and 6 months priority engineering support.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <a href="#payoneer-checkout" className="btn btn-primary">
+                  💳 Buy via Payoneer ($10,000)
+                </a>
+                <a
+                  href="https://wa.me/923472725754?text=Hi%20Sardar%20Awais!%20I%20am%20interested%20in%20the%20%2410%2C000%20Enterprise%20Full%20AI%20Suite%20Buyout%20via%20Payoneer."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                >
+                  💬 Book Acquisition Call
+                </a>
+              </div>
+            </div>
+
+            {/* Direct Payoneer Checkout Box */}
+            <PayoneerPaymentBox />
           </div>
 
           {/* ── FAQ Section for SEO & User Clarity ── */}
