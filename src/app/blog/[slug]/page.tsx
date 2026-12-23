@@ -70,27 +70,54 @@ export default async function BlogPostPage({ params }: Props) {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: blog.title,
-    name: blog.title,
-    description: blog.description || blog.excerpt || blog.title,
-    image: blog.image || 'https://sardarawais.com/og-image.jpg',
-    datePublished: blog.date,
-    dateModified: blog.date,
-    author: {
-      '@type': 'Person',
-      name: blog.author || 'Sardar Awais',
-      url: 'https://sardarawais.com',
-    },
-    publisher: {
-      '@type': 'Person',
-      name: 'Sardar Awais',
-      url: 'https://sardarawais.com',
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://sardarawais.com/blog/${blog.slug}`,
-    },
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: blog.title,
+        name: blog.title,
+        description: blog.description || blog.excerpt || blog.title,
+        image: blog.image || 'https://sardarawais.com/og-image.jpg',
+        datePublished: blog.date,
+        dateModified: blog.date,
+        author: {
+          '@type': 'Person',
+          name: blog.author || 'Sardar Awais',
+          url: 'https://sardarawais.com',
+        },
+        publisher: {
+          '@type': 'Person',
+          name: 'Sardar Awais',
+          url: 'https://sardarawais.com',
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://sardarawais.com/blog/${blog.slug}`,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://sardarawais.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: 'https://sardarawais.com/blog',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: blog.title,
+            item: `https://sardarawais.com/blog/${blog.slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

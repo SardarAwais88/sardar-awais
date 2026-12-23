@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Counter from '@/components/ui/Counter';
@@ -6,6 +7,12 @@ import { stats, testimonials } from '@/data/timeline';
 import styles from './page.module.css';
 import Team from '@/components/ui/Team';
 import LeadForm from '@/components/ui/LeadForm';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://sardarawais.com/',
+  },
+};
 
 const techStack = [
   { name: 'React', icon: '⚛️' },

@@ -6,6 +6,16 @@ export const metadata: Metadata = {
   title: 'Sardar Tools AI & AI Toolkit | Free & Premium AI Developer Suite',
   description:
     'Explore the Sardar Tools AI toolkit by Sardar Awais. Free AI Proposal Writer, Client Reply Generator, Email Writer, AI Humanizer, Project Estimator, and Code Reviewer.',
+  alternates: {
+    canonical: 'https://sardarawais.com/tools',
+  },
+  openGraph: {
+    title: 'Sardar Tools AI & AI Toolkit | Free & Premium AI Developer Suite',
+    description:
+      'Use free AI tools built by Sardar Awais: Upwork/Fiverr Proposal Writer, Client Reply Generator, Email Writer, plus premium AI Humanizer, Estimator, and Code Reviewer.',
+    url: 'https://sardarawais.com/tools',
+    type: 'website',
+  },
   keywords: [
     'sardar tools ai',
     'sardar tools',
@@ -115,23 +125,102 @@ const tools = [
   },
 ];
 
+const faqs = [
+  {
+    q: 'Are the Sardar Tools AI free tools really free to use?',
+    a: 'Yes! The AI Proposal Writer, Client Reply Generator, and AI Email Writer are 100% free with no credit card or account sign-up required.',
+  },
+  {
+    q: 'Who are these AI tools built for?',
+    a: 'They are built by Sardar Awais specifically for freelancers (Upwork, Fiverr, Kwork), software agencies, developers, and founders who want to write winning proposals, reply faster to leads, and estimate software projects accurately.',
+  },
+  {
+    q: 'How do I unlock the Premium AI Tools?',
+    a: 'Click "Get Access" on any premium tool or reach out via the Contact page to request an access key for the AI Humanizer, Project Estimator, Code Reviewer, and AI Video Generator.',
+  },
+  {
+    q: 'Can Sardar Awais build a custom AI tool or SaaS for my business?',
+    a: 'Yes. Every tool on this page demonstrates real production AI engineering. You can hire Sardar Awais to build custom AI agents, RAG chatbots, Vapi voice bots, or private SaaS tools for your team.',
+  },
+];
+
 const freeTools = tools.filter((t) => t.tier === 'free');
 const premiumTools = tools.filter((t) => t.tier === 'premium');
+
+const toolsJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://sardarawais.com',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Sardar Tools AI',
+          item: 'https://sardarawais.com/tools',
+        },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Sardar Tools AI Suite',
+      description: 'Free and premium AI productivity tools for freelancers, agencies, and developers.',
+      itemListElement: tools.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'SoftwareApplication',
+          name: tool.title,
+          description: tool.description,
+          url: `https://sardarawais.com${tool.href}`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          offers: {
+            '@type': 'Offer',
+            price: tool.tier === 'free' ? '0' : '19',
+            priceCurrency: 'USD',
+          },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ],
+};
 
 export default function ToolsPage() {
   return (
     <div className="page-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsJsonLd) }}
+      />
       <section className={`section ${styles.toolsSection}`}>
         <div className="container">
           {/* Header */}
           <div className="section-header">
             <span className="section-label">// Sardar Awais Tools</span>
             <h1 className="section-title">
-              AI-Powered <span className="gradient-text">Tools</span>
+              Sardar Tools <span className="gradient-text">AI Suite</span>
             </h1>
             <p className="section-subtitle">
-              Built by <strong>Sardar Awais</strong> — practical tools that save
-              hours of work every day. Free tools available instantly. Premium tools unlock
+              Built by <strong>Sardar Awais</strong> — practical AI tools that save
+              hours of work every day. Free tools available instantly with zero sign-up. Premium tools unlock
               advanced AI features.
             </p>
           </div>
@@ -226,9 +315,44 @@ export default function ToolsPage() {
                   </div>
                   <h3 className={styles.toolTitle}>{tool.title}</h3>
                   <p className={styles.toolDesc}>{tool.description}</p>
-                  <Link href="#get-quote" className={styles.premiumCta}>
-                    Get Access <span>→</span>
-                  </Link>
+                  <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', position: 'relative', zIndex: 1 }}>
+                    <Link href={tool.href} className={styles.premiumCta}>
+                      Open Tool <span>→</span>
+                    </Link>
+                    <Link href="/contact" style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', textDecoration: 'underline' }}>
+                      Request Key
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── FAQ Section for SEO & User Clarity ── */}
+          <div className={styles.tierSection} style={{ marginTop: '4rem' }}>
+            <div className={styles.tierHeader}>
+              <span className={styles.tierBadge} style={{ background: 'rgba(123,97,255,0.12)', color: '#7b61ff', borderColor: 'rgba(123,97,255,0.3)' }}>
+                ❓ FAQ
+              </span>
+              <h2 className={styles.tierTitle}>Frequently Asked Questions</h2>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+              {faqs.map((faq) => (
+                <div
+                  key={faq.q}
+                  style={{
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--glass-border)',
+                    borderRadius: 'var(--radius-lg)',
+                    padding: '1.5rem',
+                  }}
+                >
+                  <h3 style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.6rem' }}>
+                    {faq.q}
+                  </h3>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                    {faq.a}
+                  </p>
                 </div>
               ))}
             </div>
@@ -242,14 +366,14 @@ export default function ToolsPage() {
               </h2>
               <p className={styles.ctaDesc}>
                 Sardar Awais builds custom AI solutions tailored to your
-                business. From internal tools to client-facing SaaS platforms. Let's discuss your project.
+                business. From internal tools to client-facing SaaS platforms. Let&apos;s discuss your project.
               </p>
               <div className={styles.ctaActions}>
                 <Link href="/contact" className="btn btn-primary">
                   🚀 Request Custom Tool
                 </Link>
-                <Link href="#get-quote" className="btn btn-outline">
-                  Get Free Quote
+                <Link href="/services/ai-agent-development" className="btn btn-outline">
+                  Explore AI Services
                 </Link>
               </div>
             </div>
