@@ -220,9 +220,22 @@ export default function ToolsPage() {
             </h1>
             <p className="section-subtitle">
               Built by <strong>Sardar Awais</strong> — practical AI tools that save
-              hours of work every day. Free tools available instantly with zero sign-up. Premium tools unlock
-              advanced AI features.
+              hours of work every day. Use the free tools instantly, or buy the complete{' '}
+              <strong>Sardar Tool Kit</strong> Pro Pass &amp; white-label source code.
             </p>
+            <div style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.25rem' }}>
+              <a href="#pricing" className="btn btn-primary">
+                🔥 Buy Pro Pass / Source Code (On Sale)
+              </a>
+              <a
+                href="https://wa.me/923472725754?text=Hi%20Sardar%20Awais!%20I%20saw%20Sardar%20Tools%20AI%20and%20want%20to%20buy%20access%20or%20source%20code."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                💬 Order on WhatsApp
+              </a>
+            </div>
           </div>
 
           {/* Stats bar */}
@@ -319,12 +332,166 @@ export default function ToolsPage() {
                     <Link href={tool.href} className={styles.premiumCta}>
                       Open Tool <span>→</span>
                     </Link>
-                    <Link href="/contact" style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', textDecoration: 'underline' }}>
-                      Request Key
+                    <Link href="#pricing" style={{ fontSize: '0.82rem', color: '#ffd700', textDecoration: 'underline', fontWeight: 600 }}>
+                      Buy Access ($29)
                     </Link>
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* ── Pricing & Buy Sardar Tools AI (For Sale) ── */}
+          <div id="pricing" className={styles.tierSection} style={{ marginTop: '4rem' }}>
+            <div className={styles.tierHeader}>
+              <span className={styles.tierBadge} style={{ background: 'rgba(0,245,212,0.12)', color: '#00f5d4', borderColor: 'rgba(0,245,212,0.3)' }}>
+                🔥 Limited-Time Sale — Instant Delivery
+              </span>
+              <h2 className={styles.tierTitle}>Buy Sardar Tools AI &amp; White-Label Tool Kit</h2>
+              <p className={styles.tierDesc}>
+                Want unlimited Pro access or want to own the complete <strong>Sardar Tool Kit</strong> source code
+                with your own brand and domain? Choose a package below and get instant delivery.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+              {/* Plan 1: Pro Access Pass */}
+              <div
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid rgba(255, 215, 0, 0.3)',
+                  borderRadius: 'var(--radius-xl)',
+                  padding: '2rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                }}
+              >
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#ffd700', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  ⭐ Pro User License
+                </span>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, margin: 0 }}>All-Access Pro Pass</h3>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '2.2rem', fontWeight: 800, color: '#00f5d4' }}>$29</span>
+                  <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', textDecoration: 'line-through' }}>$59</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>/ one-time</span>
+                </div>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+                  Unlock all 7 Sardar Tools AI apps including AI Humanizer, Video Generator, Project Estimator, and Code Reviewer.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+                  <li>✓ Instant access to all 4 Premium AI Tools</li>
+                  <li>✓ Unlimited Proposal, Reply &amp; Email generations</li>
+                  <li>✓ Priority WhatsApp support from Sardar Awais</li>
+                  <li>✓ Free future tool updates included</li>
+                </ul>
+                <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <a
+                    href="https://wa.me/923472725754?text=Hi%20Sardar%20Awais!%20I%20want%20to%20buy%20the%20Sardar%20Tools%20AI%20Pro%20Pass%20(%2429)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{ textAlign: 'center', justifyContent: 'center' }}
+                  >
+                    💬 Buy Pro Pass on WhatsApp — $29
+                  </a>
+                  <Link href="/contact" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
+                    Order via Contact Form
+                  </Link>
+                </div>
+              </div>
+
+              {/* Plan 2: Complete Source Code / White-Label */}
+              <div
+                style={{
+                  background: 'linear-gradient(160deg, rgba(0, 245, 212, 0.08), rgba(123, 97, 255, 0.08))',
+                  border: '2px solid #00f5d4',
+                  borderRadius: 'var(--radius-xl)',
+                  padding: '2rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                  position: 'relative',
+                }}
+              >
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#00f5d4', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  🚀 Best Value — Full Ownership
+                </span>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, margin: 0 }}>Complete AI Tool Kit (Source Code)</h3>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '2.2rem', fontWeight: 800, color: '#00f5d4' }}>$149</span>
+                  <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', textDecoration: 'line-through' }}>$299</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>/ lifetime license</span>
+                </div>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+                  Launch your own branded AI SaaS platform in 1 day. Full Next.js + TypeScript source code for all 7 AI tools.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+                  <li>✓ Full Next.js source code for all 7 AI tools</li>
+                  <li>✓ 100% White-label rights (your logo &amp; domain)</li>
+                  <li>✓ Ready for OpenRouter / OpenAI / Claude APIs</li>
+                  <li>✓ Free Vercel deployment &amp; setup assistance</li>
+                </ul>
+                <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <a
+                    href="https://wa.me/923472725754?text=Hi%20Sardar%20Awais!%20I%20want%20to%20buy%20the%20Complete%20Sardar%20AI%20Tool%20Kit%20Source%20Code%20(%24149)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{ textAlign: 'center', justifyContent: 'center' }}
+                  >
+                    🛒 Buy Full Source Code — $149
+                  </a>
+                  <Link href="/contact" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
+                    Request Live Demo
+                  </Link>
+                </div>
+              </div>
+
+              {/* Plan 3: Custom AI SaaS Build */}
+              <div
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid rgba(123, 97, 255, 0.35)',
+                  borderRadius: 'var(--radius-xl)',
+                  padding: '2rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                }}
+              >
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#7b61ff', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  🏢 Agency &amp; Business
+                </span>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, margin: 0 }}>Custom AI Tool / SaaS Build</h3>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '2.2rem', fontWeight: 800, color: '#7b61ff' }}>$499+</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>/ custom project</span>
+                </div>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+                  Need a custom AI tool, RAG chatbot, AI receptionist, or Stripe-enabled AI SaaS built for your exact niche?
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+                  <li>✓ Custom AI features + database &amp; auth</li>
+                  <li>✓ Stripe / LemonSqueezy payment integration</li>
+                  <li>✓ SEO-ready Next.js architecture</li>
+                  <li>✓ Delivered in 7–14 days with support</li>
+                </ul>
+                <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <a
+                    href="https://wa.me/923472725754?text=Hi%20Sardar%20Awais!%20I%20want%20to%20build%20a%20Custom%20AI%20Tool%20%2F%20SaaS%20for%20my%20business."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{ textAlign: 'center', justifyContent: 'center' }}
+                  >
+                    💬 Discuss Custom Build
+                  </a>
+                  <Link href="/contact" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }}>
+                    Get Free Quote
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
 
